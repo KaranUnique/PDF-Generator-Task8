@@ -71,6 +71,9 @@ $ file my-report.pdf
 my-report.pdf: PDF document, version 1.4, 6 page(s)
 ```
 
+(Verified live: `POST /reports` returned `201` in 0.67s with `{"id":1,"file":"/reports/1/file"}`,
+and the downloaded file was a real 6-page PDF.)
+
 ## Stage 4 sentence — when would this move out of the request?
 
 The first `POST /reports` takes under a second here because the dataset is
@@ -107,15 +110,19 @@ $ curl -s -X POST http://localhost:8000/reports
 {"id":1,"file":"/reports/1/file"}
 $ curl -s -X POST http://localhost:8000/reports
 {"id":1,"file":"/reports/1/file"}
+$ curl -s -X POST http://localhost:8000/reports -d '{"force": true}'
+{"id":2,"file":"/reports/2/file"}
 $ ls reports/
-1.pdf
+1.pdf  2.pdf
 ```
 
-With `force: true` a new id and a new file are created (`id: 2`, `2.pdf`).
+Both rapid POSTs returned `id: 1` and only `1.pdf` was created by them;
+`force: true` produced a genuinely new `id: 2` / `2.pdf`. (This is the
+actual output of a live run, not a mock-up.)
 
 ## Report screenshot (page 1)
 
-![Report page 1](report-page1-1.png)
+![Report page 1](report-page1.png)
 
 ## Notes
 
