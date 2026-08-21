@@ -51,7 +51,7 @@ def seed(conn, count: int = 200):
         amount = round(random.uniform(5, 200), 2)
         days_ago = random.randint(0, 29)
         seconds_offset = random.randint(0, 86399)
-        created_at = (now - timedelta(days=days_ago, seconds=-seconds_offset)).strftime("%Y-%m-%d %H:%M:%S")
+        created_at = (now - timedelta(days=days_ago, seconds=seconds_offset)).strftime("%Y-%m-%d %H:%M:%S")
         rows.append((customer, product, amount, created_at))
 
     cur.executemany(
