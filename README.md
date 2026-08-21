@@ -133,3 +133,4 @@ actual output of a live run, not a mock-up.)
 - The page-break trap (a table row sliced across two pages) is fixed with
   `tr { break-inside: avoid; }` plus `<thead>` so the header repeats on
   every page — visible on pages 2+ of the generated PDF.
+# PDF-Generator-Task8
